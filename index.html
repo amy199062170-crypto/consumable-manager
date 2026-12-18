@@ -124,6 +124,11 @@
         .tab-btn.inactive { background: transparent; color: #94a3b8; }
 
         /* ── 出貨核對樣式 ── */
+        #ship-tab-container { flex-wrap: wrap; }
+        #ship-tab-container > button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+        @media (max-width: 640px) {
+            #ship-tab-container > button { padding: 10px 12px; min-height: 44px; }
+        }
         .ship-tab-active { color: #b19efd; font-weight: 900; border-bottom: 4px solid #b19efd; background-color: rgba(177,158,253,0.08); }
         .ship-card-selected { border-color: #d1c4fe; background-color: #fcfaff; box-shadow: 0 8px 15px -3px rgba(177,158,253,0.15); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -514,7 +519,7 @@
             <button onclick="document.getElementById('ship-add-cat-box').classList.add('hidden')" class="bg-slate-100 text-slate-400 px-3 py-2 rounded-xl font-bold text-sm">✕</button>
         </div>
 
-        <nav class="flex border-b-2 border-purple-50 mb-6 overflow-x-auto no-scrollbar sticky top-0 bg-white/80 backdrop-blur-lg z-30 -mx-4 px-4 py-1" id="ship-tab-container"></nav>
+        <nav class="flex border-b-2 border-purple-50 mb-6 bg-white/80 -mx-4 px-4 py-1" id="ship-tab-container"></nav>
 
         <main class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3" id="ship-item-grid"></main>
 
