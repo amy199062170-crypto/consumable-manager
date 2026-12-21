@@ -162,6 +162,25 @@
             font-weight: bold;
             color: #a18cd1;
         }
+        #ship-sort {margin:auto;width:min(960px,96vw);max-width:96vw;max-height:92dvh;padding:14px;border-radius:24px;color:#475569;background:#f6faff;box-shadow:0 15px 50px #33415533}
+        #ship-sort[open] {display:flex;flex-direction:column}
+        #ship-sort::backdrop {background:#33415580}
+        #ship-sort header {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+        #ship-sort strong {margin-right:auto;overflow-wrap:anywhere}
+        #ship-sort header button {background:white;padding:10px 14px;border-radius:16px;font-size:14px}
+        #ship-sort #sort-save {background:#7863bb;color:white}
+        #ship-sort button:disabled {opacity:.45}
+        #ship-sort p {font-size:13px;padding:10px 2px}
+        #ship-sort .sort-list {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(128px,46%),1fr));gap:10px;overflow:auto;overscroll-behavior:contain;padding:5px;max-height:70dvh}
+        #ship-sort .sort-card {background:white;border-radius:16px;position:relative;user-select:none}
+        #ship-sort .sort-photo {width:100%;padding:8px;display:block}
+        #ship-sort img {width:100%;aspect-ratio:1;object-fit:contain}
+        #ship-sort span {display:block;line-height:44px;padding-right:38px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+        #ship-sort .sort-grip {position:absolute;right:5px;bottom:8px;width:44px;height:44px;background:#eee9ff;color:#7158b1;touch-action:none;cursor:grab;font-size:26px;border-radius:13px}
+        #ship-sort .picked,#ship-sort .moving {outline:3px solid #9b80e8}
+        #ship-sort .moving {opacity:.6}
+        #ship-sort .destination {outline:3px solid #38bdf8;background:#e0f2fe}
+        #ship-delete-cat-btn:has(+ #ship-item-grid.hidden) .sort-open {display:none}
     </style>
 </head>
 <body class="p-4 md:p-8">
@@ -1203,6 +1222,7 @@
             const d = metaSnap.data();
             shipExtraCategories = d.extraCategories || [];
             shipCustomLabels = d.labels || {};
+            shipOrders = d.orders || {};
             shipDeletedItems = new Set(d.deletedItems || []);
         }
         // 從預設圖片中移除已刪除的項目
@@ -1231,7 +1251,7 @@
             extraCategories: shipExtraCategories,
             labels: shipCustomLabels,
             deletedItems: [...shipDeletedItems]
-        });
+        }, {merge:true});
     }
 
     async function shipSaveImage(itemId, dataUrl) {
@@ -1268,6 +1288,119 @@
         shipRenderGrid();
     };
 
+    let shipOrders = {};
+    function shipSorted(ids, cat) {
+        const rank = new Map((shipOrders['cat:' + cat] || []).map((id,i) => [id,i]));
+        return ids.sort((a,b) => (rank.get(a) ?? Infinity) - (rank.get(b) ?? Infinity));
+    }
+
+    function shipOpenSort(ids) {
+        const cat = shipCurrentCategory;
+        const dialog = document.createElement('dialog');
+        dialog.id = 'ship-sort';
+        dialog.innerHTML = `
+          <header><strong></strong><button type="button" id="sort-cancel">取消</button>
+          <button type="button" id="sort-save" disabled>儲存順序</button></header>
+          <p role="status"></p><div class="sort-list"></div>`;
+        document.body.append(dialog);
+        const list = dialog.querySelector('.sort-list');
+        const status = dialog.querySelector('p');
+        const save = dialog.querySelector('#sort-save');
+        const cancel = dialog.querySelector('#sort-cancel');
+        dialog.querySelector('strong').textContent = cat + ' · 調整順序';
+        const hint = '拖曳 ⠿ 到目標位置，或先點圖片再點目的地。';
+        status.textContent = hint;
+        let pick = null, drag = null, frame = 0;
+        const draft = ids.slice();
+        function move(from,to) {
+            if (from !== to) {
+                draft.splice(to,0,draft.splice(from,1)[0]);
+                const node = list.children[from];
+                node.remove();
+                list.insertBefore(node,list.children[to] || null);
+                save.disabled = draft.every((v,i) => v === ids[i]);
+            }
+            pick?.classList.remove('picked');
+            pick = null;
+            status.textContent = hint;
+        }
+        const index = el => Array.prototype.indexOf.call(list.children,el);
+        function track() {
+            const r = list.getBoundingClientRect();
+            const {x,y} = drag;
+            const speed = y < r.top+42 ? -10 : y > r.bottom-42 ? 10 : 0;
+            if (speed) list.scrollTop += speed;
+            const hit = document.elementFromPoint(x,y)?.closest('.sort-card');
+            drag.target?.classList.remove('destination');
+            drag.target = hit;
+            hit?.classList.add('destination');
+            frame = requestAnimationFrame(track);
+        }
+        function stop() {
+            cancelAnimationFrame(frame);
+            drag?.target?.classList.remove('destination');
+            drag?.card.classList.remove('moving');
+            drag = null;
+        }
+        for (const id of ids) {
+            const card = document.createElement('div');
+            card.className = 'sort-card';
+            card.innerHTML = '<button class="sort-photo"><img draggable="false"><span></span></button><button class="sort-grip" aria-label="拖曳排序">⠿</button>';
+            card.querySelector('img').src = shipGetImage(id);
+            card.querySelector('span').textContent = shipCustomLabels[id] || id.slice(cat.length+1)+' 款式';
+            const choose = () => {
+                if (cancel.disabled || drag) return;
+                if (pick) return move(index(pick),index(card));
+                pick = card;
+                card.classList.add('picked');
+                status.textContent = '請點選要移到的位置，再點原圖可取消選取。';
+            };
+            card.firstChild.onclick = choose;
+            const grip = card.lastChild;
+            grip.onclick = e => { if (!e.detail) choose(); };
+            grip.onpointerdown = e => {
+                if (drag || cancel.disabled || e.button !== 0) return;
+                grip.setPointerCapture(e.pointerId);
+                pick?.classList.remove('picked');
+                pick = null;
+                drag = {card, pid:e.pointerId, x:e.clientX, y:e.clientY};
+                card.classList.add('moving');
+                track();
+            };
+            grip.onpointermove = e => {
+                if (drag?.pid === e.pointerId) Object.assign(drag,{x:e.clientX,y:e.clientY});
+            };
+            grip.onpointerup = e => {
+                if (drag?.pid !== e.pointerId) return;
+                const hit = document.elementFromPoint(e.clientX,e.clientY)?.closest('.sort-card');
+                stop();
+                if (hit) move(index(card),index(hit));
+            };
+            grip.onlostpointercapture = e => { if (drag?.pid === e.pointerId) stop(); };
+            list.append(card);
+        }
+        cancel.onclick = () => dialog.close();
+        dialog.oncancel = e => { if (cancel.disabled) e.preventDefault(); };
+        dialog.onclose = () => { stop(); dialog.remove(); };
+        save.onclick = async () => {
+            if (drag) return;
+            save.disabled = cancel.disabled = true;
+            status.textContent = '正在儲存…';
+            const patch = {['cat:' + cat]: draft.slice()};
+            try {
+                await window._shipFS.setDoc(SHIP_COL().meta,{orders:patch},{merge:true});
+            } catch {
+                save.disabled = cancel.disabled = false;
+                status.textContent = '儲存失敗，請確認網路後重試。';
+                return;
+            }
+            Object.assign(shipOrders,patch);
+            dialog.close();
+            shipRenderGrid();
+        };
+        dialog.showModal();
+    }
+
     function shipRenderGrid() {
         const grid = document.getElementById('ship-item-grid');
         // 顯示/隱藏刪除分頁按鈕
@@ -1296,6 +1429,19 @@
             .filter(key => key.startsWith(`${shipCurrentCategory}-`))
             .sort();
 
+        shipSorted(availableItems,shipCurrentCategory);
+        if (availableItems.length > 1) {
+            const open = document.createElement('button');
+            open.className = 'sort-open bg-purple-100 text-purple-600 rounded-2xl px-4 py-2 mb-3 font-bold text-sm';
+            open.textContent = '⠿ 調整順序';
+            open.onclick = () => shipOpenSort(availableItems);
+            const row = delBtn.firstElementChild;
+            if (row) {
+                row.classList.add('flex-wrap');
+                open.style.margin = '0 auto 0 0';
+                row.prepend(open);
+            } else delBtn.append(open);
+        }
         if (!availableItems.length) {
             grid.innerHTML = `<div class="col-span-full py-20 text-center text-slate-300 font-bold">此類別暫無商品資料</div>`;
             return;
@@ -1418,7 +1564,10 @@
                     </div>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 px-2">
             `;
-            items.sort((a, b) => a.style.localeCompare(b.style)).forEach(item => {
+            items.sort((a,b) => a.style.localeCompare(b.style));
+            const byId = new Map(items.map(item => [item.id,item]));
+            shipSorted([...byId.keys()],cat).forEach(id => {
+                const item = byId.get(id);
                 html += `
                     <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm border border-purple-50 flex flex-col">
                         <div class="w-full aspect-square bg-slate-50">
