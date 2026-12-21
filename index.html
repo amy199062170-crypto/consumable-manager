@@ -1310,7 +1310,7 @@
             return `
                 <div class="group bg-white p-3 rounded-[2rem] border-2 ${isSelected ? 'ship-card-selected' : 'border-slate-50'} shadow-sm transition-all">
                     <div class="relative aspect-square bg-slate-50/50 rounded-[1.5rem] mb-3 overflow-hidden click-scale" onclick="shipAddItem('${itemId}')">
-                        <img src="${imgSrc}" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23f1f5f9%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%23cbd5e1%22 font-size=%2214%22>${style}</text></svg>'">
+                        <img src="${imgSrc}" class="w-full h-full ${shipCurrentCategory === '顯化' ? 'object-contain' : 'object-cover'}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23f1f5f9%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%23cbd5e1%22 font-size=%2214%22>${style}</text></svg>'">
                         <!-- 單張上傳 -->
                         <label class="absolute top-1 right-1 bg-white/80 hover:bg-white text-purple-400 w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shadow-sm opacity-0 group-hover:opacity-100 transition-opacity" onclick="event.stopPropagation()">
                             📷
@@ -1422,7 +1422,7 @@
                 html += `
                     <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm border border-purple-50 flex flex-col">
                         <div class="w-full aspect-square bg-slate-50">
-                            <img src="${shipGetImage(item.id)}" class="w-full h-full object-cover">
+                            <img src="${shipGetImage(item.id)}" class="w-full h-full ${cat === '顯化' ? 'object-contain' : 'object-cover'}">
                         </div>
                         <div class="p-4 text-center">
                             <h4 class="text-xl font-black text-slate-700 mb-1">款式 ${item.style}</h4>
