@@ -200,15 +200,77 @@
         <button onclick="switchTab('shipping')" id="tab-shipping" class="tab-btn inactive px-6 py-2.5 rounded-xl font-bold text-sm">
             📋 出貨核對
         </button>
-        <a href="https://lulu-sheet-fit-821.amy199062170.chatgpt.site/" target="_blank" rel="noopener noreferrer" class="tab-btn inactive px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap hover:underline" title="另開分頁">
-            📐 貼紙排版試算 ↗
-        </a>
+        <button type="button" onclick="switchTab('fit')" id="tab-fit" class="tab-btn inactive px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap">📐 貼紙排版試算</button>
     </div>
 </div>
 
 <!-- ══════════════════════════════════════
      頁面 1：耗材庫存管理
 ════════════════════════════════════════ -->
+<div id="page-fit" class="hidden max-w-6xl mx-auto">
+    <iframe title="貼紙排版試算" class="w-full rounded-2xl border-0" style="height:900px" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;zh-Hant&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;貼紙排版試算｜露露物語&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;background:#f8f7f4;color:#343139;font:15px system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 24px}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{justify-content:start;font-weight:750;letter-spacing:2px}h1{font-size:29px;margin:25px 0 20px}article{display:grid;grid-template-columns:335px 1fr;gap:20px}section,form{background:white;border:1px solid #e9e5df;border-radius:20px;padding:24px;box-shadow:0 3px 8px #48332105;min-width:0}h2{font-size:18px;margin:0}button,select,input{color:inherit;font:inherit;cursor:pointer;border:none;background:none}button{color:#9d4840;padding:7px 10px;border-radius:9px}button:hover{background:#fff0eb}button:disabled{opacity:.35;cursor:default}label{display:block;flex:1;min-width:0;font-size:14px;margin-top:18px}label span,select{display:flex;width:100%;align-items:center;border:1px solid #dedbd7;border-radius:10px;margin-top:7px;padding:0 11px;height:45px;font-size:16px}span:focus-within{outline:2px solid #ed8b78}input{min-width:0;width:100%;outline:none;cursor:text;padding:0;font-weight:550}small,p{color:#78747b;font-size:13px}hr{border:none;border-top:1px solid #eeeae6;margin:24px 0 0}p{line-height:1.7;margin:14px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff0ea;border-radius:14px;padding:18px 0;text-align:center;color:#824437;margin-bottom:22px;font-size:14px}.stats div+div{border-left:1px solid #f6d3c6}b{font-size:29px;margin-right:5px;color:#b54634}.stage{margin:16px 0;background:radial-gradient(#dad8d4 .85px,transparent 1px) 0 0/14px 14px,#f6f6f4;border-radius:14px;padding:24px 16px;display:grid;place-items:center}canvas{background:white;box-shadow:0 3px 13px #4131281c;max-width:100%;max-height:310px;width:auto;height:auto}footer{font-size:14px;flex-wrap:wrap}footer strong{font-size:17px}#nav{white-space:nowrap;font-size:14px}#nav button{border:1px solid #e4dfda;font-size:19px;line-height:18px}#tag{color:#326a61;background:#e5f4ee;padding:5px 10px;border-radius:8px;font-size:13px}#err{color:#b54634} [hidden]{display:none!important}
+@media(max-width:780px){article{grid-template-columns:1fr}main{padding:18px 12px}section,form{padding:16px}h1{font-size:24px;margin:14px 0}label{margin-top:12px}.stats{font-size:12px}b{font-size:23px}.stage{padding:16px}hr{margin-top:16px}}
+&lt;/style&gt;&lt;main&gt;&lt;header&gt;&lt;svg width=&quot;36&quot; height=&quot;36&quot; viewBox=&quot;0 0 36 36&quot;&gt;&lt;rect width=&quot;36&quot; height=&quot;36&quot; rx=&quot;11&quot; fill=&quot;#ea745c&quot;/&gt;&lt;path fill=&quot;white&quot; d=&quot;M8 8H28V20L20 28H8Z&quot;/&gt;&lt;path fill=&quot;#ffc3ac&quot; d=&quot;M20 28V20H28Z&quot;/&gt;&lt;path stroke=&quot;#ea745c&quot; stroke-width=&quot;2&quot; d=&quot;M12 13H24M12 17H19&quot;/&gt;&lt;/svg&gt;露露物語&lt;/header&gt;
+&lt;h1&gt;貼紙排版試算&lt;/h1&gt;&lt;article&gt;&lt;form id=&quot;settings&quot; onsubmit=&quot;return false&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;排版設定&lt;/h2&gt;&lt;button type=&quot;reset&quot;&gt;↺ 重設&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;label&gt;單張寬度&lt;span&gt;&lt;input value=&quot;0&quot;&gt;&lt;small&gt;cm&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;&lt;label&gt;單張高度&lt;span&gt;&lt;input value=&quot;0&quot;&gt;&lt;small&gt;cm&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;label&gt;訂製數量&lt;span&gt;&lt;input value=&quot;0&quot;&gt;&lt;small&gt;張&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;label&gt;貼紙間距&lt;span&gt;&lt;input value=&quot;0&quot;&gt;&lt;small&gt;cm&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;&lt;label&gt;四周各留白&lt;span&gt;&lt;input value=&quot;0&quot;&gt;&lt;small&gt;cm&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;hr&gt;&lt;label&gt;紙張尺寸&lt;select id=&quot;paper&quot;&gt;&lt;option&gt;A3（42 × 29.7 cm）&lt;/option&gt;&lt;option&gt;A4（29.7 × 21 cm）&lt;/option&gt;&lt;option&gt;A5（21 × 14.8 cm）&lt;/option&gt;&lt;option&gt;自訂尺寸&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;div class=&quot;row&quot; id=&quot;custom&quot; hidden&gt;&lt;label&gt;紙寬&lt;span&gt;&lt;input value=&quot;0&quot;&gt;&lt;small&gt;cm&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;&lt;label&gt;紙高&lt;span&gt;&lt;input value=&quot;0&quot;&gt;&lt;small&gt;cm&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;label&gt;排列方向&lt;select id=&quot;orient&quot;&gt;&lt;option&gt;自動選擇較省紙的方向&lt;/option&gt;&lt;option&gt;固定原方向&lt;/option&gt;&lt;option&gt;旋轉 90°&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;p&gt;採整齊格狀排列，同一張紙上的貼紙方向一致。間距只加在貼紙之間。&lt;/p&gt;&lt;/form&gt;
+&lt;section aria-live=&quot;polite&quot;&gt;&lt;div id=&quot;err&quot;&gt;&lt;/div&gt;&lt;div id=&quot;result&quot;&gt;&lt;div class=&quot;stats&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;排版預覽&lt;/h2&gt;&lt;div id=&quot;nav&quot;&gt;&lt;button id=&quot;prev&quot; aria-label=&quot;上一頁&quot;&gt;‹&lt;/button&gt; &lt;span id=&quot;page&quot;&gt;&lt;/span&gt; &lt;button id=&quot;next&quot; aria-label=&quot;下一頁&quot;&gt;›&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;stage&quot;&gt;&lt;canvas id=&quot;sheet&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;
+&lt;footer&gt;&lt;strong id=&quot;count&quot;&gt;&lt;/strong&gt;&lt;span id=&quot;tag&quot;&gt;&lt;/span&gt;&lt;/footer&gt;&lt;p id=&quot;dims&quot;&gt;&lt;/p&gt;&lt;p id=&quot;last&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&lt;/article&gt;&lt;/main&gt;
+&lt;script&gt;
+const fields=[...document.querySelectorAll('input')]
+fields.forEach((e,i)=&gt;{e.type='number';e.step=i===2?1:.01;e.min=i===3||i===4?0:e.step;e.max=i===2?10000000:10000;e.inputMode=i===2?'numeric':'decimal'})
+fields.forEach(e=&gt;{e.onfocus=e.onclick=()=&gt;{if(e.value===&quot;0&quot;)e.select()}})
+let k=1
+function render(){
+let j=paper.selectedIndex
+custom.hidden=j!==3
+result.hidden=true
+if(fields.slice(0,j===3?7:5).every(e=&gt;e.value===&quot;0&quot;)){err.textContent=&quot;輸入貼紙寬度、高度和數量後，即可預覽排版。&quot;;return}
+err.textContent='請填寫有效尺寸（最多兩位小數）及正整數數量，間距和留白可為 0。'
+if(fields.slice(0,j===3?7:5).some(e=&gt;!e.value||!e.validity.valid))return
+let [w,h,n,g,m,x,y]=fields.map((e,i)=&gt;Math.round(+e.value*(i===2?1:100)))
+let [W,H]=[[4200,2970],[2970,2100],[2100,1480],[x,y]][j]
+function plan(a,b,r){
+let c=Math.max(0,Math.floor((W-2*m+g)/(a+g))),l=Math.max(0,Math.floor((H-2*m+g)/(b+g)))
+return {a,b,c,l,r,t:c*l}}
+let A=plan(w,h,false),B=plan(h,w,true)
+let {a,b,c,l,r,t}=[B.t&gt;A.t?B:A,A,B][orient.selectedIndex]
+if(!t){err.textContent='目前的紙張放不下一張貼紙，請調整方向、紙張或留白。';return}
+result.hidden=false;err.textContent=''
+let total=Math.ceil(n/t),tail=n-(total-1)*t,num=k===total?tail:t
+let size=(q,p=0)=&gt;((Math.min(q,c)*(a+g)-g+2*p)/100)+' × '+((Math.ceil(q/c)*(b+g)-g+2*p)/100)+' cm'
+stats.innerHTML=['每紙可排','需要紙張','末張貼紙'].map((s,i)=&gt;'&lt;div&gt;'+s+'&lt;br&gt;&lt;b&gt;'+[t,total,tail][i]+'&lt;/b&gt;張&lt;/div&gt;').join('')
+page.textContent='第 '+k+' / '+total+' 張'
+prev.disabled=k===1;next.disabled=k===total
+count.textContent='本張 '+num+' 張貼紙'
+tag.textContent=c+' 欄 × '+l+' 列容量 · '+(r?'旋轉 90°':'原方向')
+dims.textContent='本張排版範圍（含間距） '+size(num)+(m?' ｜ 含四周留白 '+size(num,m):'')
+last.textContent='滿版 '+size(t)+'　／　末張 '+size(tail)+'（不含外圍留白）'
+let s=Math.min(1500/W,930/H),ctx=sheet.getContext('2d')
+sheet.width=Math.max(1,Math.round(W*s));sheet.height=Math.max(1,Math.round(H*s));ctx.scale(s,s)
+ctx.fillStyle='#ffe0d4';ctx.strokeStyle='#ea896f';ctx.lineWidth=Math.min(3/s,a/10,b/10)
+if(num&gt;30000){ctx.fillRect(m,m,W-2*m,Math.floor(num/c)*(b+g)-g);if(num%c)ctx.fillRect(m,m+Math.floor(num/c)*(b+g),(num%c)*(a+g)-g,b);last.textContent+=' · 密集排版以色塊示意';return}
+for(let i=0;i&lt;num;i++){
+let X=m+i%c*(a+g),Y=m+Math.floor(i/c)*(b+g)
+ctx.beginPath();ctx.roundRect(X+ctx.lineWidth/2,Y+ctx.lineWidth/2,a-ctx.lineWidth,b-ctx.lineWidth,Math.min(a,b)*.055);ctx.fill();ctx.stroke()
+if(Math.min(a,b)*s&gt;75){
+ctx.fillStyle='#a44e3c';ctx.font='500 '+Math.min(42/s,b*.19,a*.13)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(a/100+' × '+b/100,X+a/2,Y+b/2,a*.88);ctx.fillStyle='#ffe0d4'}
+}}
+settings.oninput=()=&gt;{k=1;render()}
+settings.onreset=()=&gt;setTimeout(settings.oninput,0)
+prev.onclick=()=&gt;{k--;render()};next.onclick=()=&gt;{k++;render()};render()
+new ResizeObserver(()=&gt;{if(window.frameElement &amp;&amp; document.body.offsetHeight) window.frameElement.style.height=(document.body.offsetHeight+4)+'px'}).observe(document.body)
+&lt;/script&gt;&lt;/html&gt;
+"></iframe>
+</div>
+
 <div id="page-inventory" class="max-w-6xl mx-auto">
     <header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <h1 class="text-2xl font-bold text-sky-500 flex items-center gap-2">
@@ -804,7 +866,7 @@
 <script>
     // ── Tab 切換 ──
     window.switchTab = (tab) => {
-        const pages = ['inventory', 'quote', 'vinyl', 'shipping'];
+        const pages = ['inventory', 'quote', 'vinyl', 'shipping', 'fit'];
         pages.forEach(p => {
             document.getElementById(`page-${p}`).classList.toggle('hidden', p !== tab);
             const btn = document.getElementById(`tab-${p}`);
